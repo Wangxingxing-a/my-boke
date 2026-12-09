@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人空间 | 博客</title>
+    <style>
+        /* ================= 基础配置 ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ================= 顶部导航 ================= */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .menu a {
+            margin-left: 30px;
+            font-size: 15px;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .menu a:hover {
+            color: #2a5298;
+        }
+
+        /* ================= 头部横幅 ================= */
+        .hero {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            padding: 180px 20px 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            top: -50px;
+            left: -50px;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            bottom: -50px;
+            right: 10%;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #b0c4de;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ================= 内容容器 ================= */
+        .container {
+            max-width: 1000px;
+            margin: -60px auto 80px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ================= 个人简介 ================= */
+        .profile-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            transition: transform 0.3s;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f0f2f5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-info h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .profile-info p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* ================= 标题样式 ================= */
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #111;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            background: #2a5298;
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        /* ================= 文章列表 ================= */
+        .post-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .post-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+            border: 1px solid #eef0f5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(42, 82, 152, 0.15);
+            border-color: #d0dff5;
+        }
+
+        .post-tag {
+            font-size: 12px;
+            color: #2a5298;
+            background: #eef4ff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            align-self: flex-start;
+            font-weight: bold;
+        }
+
+        .post-title {
+            font-size: 20px;
+            color: #222;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .post-desc {
+            font-size: 14px;
+            color: #777;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+
+        .post-date {
+            font-size: 13px;
+            color: #aaa;
+            border-top: 1px dashed #eee;
+            padding-top: 15px;
+        }
+
+        /* ================= 技能标签区 ================= */
+        .skills-section {
+            margin-top: 60px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: #f4f6f9;
+            color: #444;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            border: 1px solid #e0e4eb;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: #2a5298;
+            color: #fff;
+            border-color: #2a5298;
+            transform: translateY(-3px);
+        }
+
+        /* ================= 页脚 ================= */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: #888;
+       		font-size: 14px;
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #555;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #2a5298;
+        }
+
+        /* ================= 响应式 ================= */
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            .hero h1 { font-size: 2.2em; }
+            .profile-card { flex-direction: column; text-align: center; padding: 30px 20px; }
+            .post-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CHERONG'S BLOG</div>
+        <div class="menu">
+            <a href=" ">首页</a >
+            <a href="#">技术文章</a >
+            <a href="#">生活随笔</a >
+            <a href="#">关于我</a >
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>探索未知，记录成长</h1>
+        <p>用代码构建世界，用文字记录生活。这里是我的专属数字空间。</p >
+    </header>
+
+    <div class="container">
+        
+        <!-- 个人名片 -->
+        <div class="profile-card">
+        	头像
+           <!--
+           	作者：offline
+           	时间：2026-12-09
+           	描述：
+            < img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Cherong&backgroundColor=b6e3f4" alt="头像" class="avatar">
+            -->
+            <div class="profile-info">
+                <h2>你好，我是 xxx</h2>
+                <p>烟台理工学院学生 / 前端开发爱好者</p >
+                <p style="margin-top: 8px;">热爱探索新技术，喜欢折腾各种有趣的项目。正在努力成为一名优秀的开发者。</p >
+            </div>
+        </div>
+
+        <!-- 文章列表 -->
+        <h3 class="section-title">最近更新</h3>
+        <div class="post-grid">
+            <a href="#" class="post-card">
+                <span class="post-tag">前端开发</span>
+                <h2 class="post-title">深入理解 CSS 盒模型与弹性布局</h2>
+                <p class="post-desc">从最基础的 margin、padding 开始，一步步揭开 Flexbox 布局的神秘面纱，实现复杂的响应式页面。</p >
+                <div class="post-date">📅 2026-12-10</div>
+            </a >
+
+            <a href="#" class="post-card">
+                <span class="post-tag">学习笔记</span>
+                <h2 class="post-title">Git 与 GitHub 极简入门指南</h2>
+                <p class="post-desc">还在为报错发愁？一文带你了解如何创建仓库、提交代码、拉取分支，轻松管理你的代码资产。</p >
+                <div class="post-date">📅 2026-12-10</div>
+            </a >
+
+            <a href="#" class="post-card">
+                <span class="post-tag">生活随笔</span>
+                <h2 class="post-title">烟台的秋天，海风与落叶</h2>
+                <p class="post-desc">周末去海边走了走，秋天的海别有一番风味。记录下大学生活中难得的宁静时刻。</p >
+                <div class="post-date">📅 2026-12-10</div>
+            </a >
+
+            <a href="#" class="post-card">
+                <span class="post-tag">技术分享</span>
+                <h2 class="post-title">JavaScript 基础：变量与作用域</h2>
+                <p class="post-desc">探讨 var、let 与 const 的区别，以及闭包、全局作用域、局部作用域在实际开发中的应用场景。</p >
+                <div class="post-date">📅 2026-12-10</div>
+            </a >
+        </div>
+
+        <!-- 技能与标签区 -->
+        <div class="skills-section">
+            <h3 class="section-title">我的技能与兴趣</h3>
+            <p style="color: #666; margin-bottom: 20px;">在这里记录我点亮的技术树和日常爱好，持续更新中...</p >
+            <div class="skills-list">
+                <span class="skill-tag">HTML5 / CSS3</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Git / GitHub</span>
+                <span class="skill-tag">Java 基础</span>
+                <span class="skill-tag">Python 爬虫</span>
+                <span class="skill-tag">UI 设计</span>
+                <span class="skill-tag">摄影</span>
+                <span class="skill-tag">羽毛球</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">GitHub主页</a >
+            <a href="#">CSDN博客</a >
+            <a href="#">联系我</a >
+        </div>
+        <p>&copy; 2026 Cherong. Powered by HTML & CSS. 保留所有权利。</p >
+    </footer>
+
+</body>
+</html>
